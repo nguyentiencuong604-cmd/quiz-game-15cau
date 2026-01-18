@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>🎮 Thử thách Bài 15</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .game {
+      background: rgba(0,0,0,0.3);
+      padding: 25px;
+      border-radius: 15px;
+      width: 90%;
+      max-width: 600px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+    h1 {
+      text-align: center;
+    }
+    .level {
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #ffd86b;
+    }
+    .question {
+      font-size: 1.2em;
+      margin-bottom: 15px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      margin: 6px 0;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1em;
+    }
+    button:hover {
+      opacity: 0.85;
+    }
+    .correct {
+      background: #2ecc71;
+      color: #000;
+    }
+    .wrong {
+      background: #e74c3c;
+    }
+    .next {
+      background: #3498db;
+      margin-top: 10px;
+    }
+    .score {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 1.1em;
+    }
+  </style>
+</head>
+<body>
+
+<div class="game">
+  <h1>🎯 Thử thách Bài 15</h1>
+  <div class="level" id="level"></div>
+  <div class="question" id="question"></div>
+  <div id="answers"></div>
+  <button class="next" onclick="nextQuestion()">Câu tiếp theo ➡️</button>
+  <div class="score" id="score"></div>
+</div>
+
+<script>
+const questions = [
+  // BIẾT (1–5)
+  { level: "BIẾT", q: "Câu 1: Khái niệm chính của bài 15 là gì?", a: ["A. …", "B. …", "C. …", "D. …"], c: 0 },
+  { level: "BIẾT", q: "Câu 2: Đại lượng nào được nhắc đến trong bài 15?", a: ["A. …", "B. …", "C. …", "D. …"], c: 1 },
+  { level: "BIẾT", q: "Câu 3: Công thức nào đúng?", a: ["A. …", "B. …", "C. …", "D. …"], c: 2 },
+  { level: "BIẾT", q: "Câu 4: Đơn vị của đại lượng là gì?", a: ["A. …", "B. …", "C. …", "D. …"], c: 3 },
+  { level: "BIẾT", q: "Câu 5: Bài 15 thuộc chương nào?", a: ["A. …", "B. …", "C. …", "D. …"], c: 0 },
+
+  // HIỂU (6–10)
+  { level: "HIỂU", q: "Câu 6: Vì sao công thức trên đúng?", a: ["A. …", "B. …", "C. …", "D. …"], c: 1 },
+  { level: "HIỂU", q: "Câu 7: Khi đại lượng tăng thì hiện tượng thế nào?", a: ["A. …", "B. …", "C. …", "D. …"], c: 2 },
+  { level: "HIỂU", q: "Câu 8: Trường hợp nào áp dụng bài 15?", a: ["A. …", "B. …", "C. …", "D. …"], c: 0 },
+  { level: "HIỂU", q: "Câu 9: Nhận xét nào đúng?", a: ["A. …", "B. …", "C. …", "D. …"], c: 3 },
+  { level: "HIỂU", q: "Câu 10: Mối quan hệ giữa các đại lượng?", a: ["A. …", "B. …", "C. …", "D. …"], c: 1 },
+
+  // VẬN DỤNG (11–15)
+  { level: "VẬN DỤNG", q: "Câu 11: Tính giá trị khi biết …", a: ["A. …", "B. …", "C. …", "D. …"], c: 2 },
+  { level: "VẬN DỤNG", q: "Câu 12: Bài toán thực tế áp dụng bài 15?", a: ["A. …", "B. …", "C. …", "D. …"], c: 0 },
+  { level: "VẬN DỤNG", q: "Câu 13: Thay đổi điều kiện thì kết quả?", a: ["A. …", "B. …", "C. …", "D. …"], c: 3 },
+  { level: "VẬN DỤNG", q: "Câu 14: Chọn phương án đúng nhất?", a: ["A. …", "B. …", "C. …", "D. …"], c: 1 },
+  { level: "VẬN DỤNG", q: "Câu 15: Kết luận nào phù hợp?", a: ["A. …", "B. …", "C. …", "D. …"], c: 0 },
+];
+
+let index = 0;
+let score = 0;
+
+function loadQuestion() {
+  const q = questions[index];
+  document.getElementById("level").innerText = "Mức độ: " + q.level;
+  document.getElementById("question").innerText = q.q;
+  const answersDiv = document.getElementById("answers");
+  answersDiv.innerHTML = "";
+  q.a.forEach((text, i) => {
+    const btn = document.createElement("button");
+    btn.innerText = text;
+    btn.onclick = () => checkAnswer(i, btn);
+    answersDiv.appendChild(btn);
+  });
+}
+
+function checkAnswer(i, btn) {
+  if (i === questions[index].c) {
+    btn.className = "correct";
+    score++;
+  } else {
+    btn.className = "wrong";
+  }
+  document.querySelectorAll("#answers button").forEach(b => b.disabled = true);
+}
+
+function nextQuestion() {
+  index++;
+  if (index < questions.length) {
+    loadQuestion();
+  } else {
+    document.querySelector(".game").innerHTML =
+      `<h1>🎉 Hoàn thành!</h1>
+       <p>Điểm của bạn: ${score}/15</p>`;
+  }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
